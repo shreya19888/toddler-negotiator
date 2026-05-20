@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Toddler Negotiator
 
-## Getting Started
+A playful AI-powered voice agent that helps parents navigate toddler struggles using imagination, storytelling, and humor.
 
-First, run the development server:
+Built during an AI hackathon by Shreya Chakrabarti and Vaishnavi.
+
+---
+
+## 🎯 The Idea
+
+Parenting toddlers often feels like high-stakes negotiation 😄
+
+Toddler Negotiator transforms common parenting challenges into fun, imaginative adventures using voice AI.
+
+Example:
+
+**Parent:**  
+"My toddler won't brush their teeth."
+
+**Agent:**  
+"Commander! The Sugar Bugs are building a secret base! We need Agent Sparklebrush immediately! 🪥✨"
+
+---
+
+## 🎥 Demo
+
+Watch Toddler Negotiator in action below:
+
+<!-- Drag and drop your MP4 video below this line while editing README on GitHub -->
+
+
+https://github.com/user-attachments/assets/c15f40e3-66ff-4b3e-8b4c-ec00ad6f72aa
+
+
+---
+
+## 🛠️ Tech Stack
+
+- Frontend: Next.js + React + Tailwind CSS
+- Speech-to-Text: AssemblyAI
+- Conversational AI: OpenAI GPT-4.1 Mini
+- Voice Output: Browser Speech Synthesis API
+- Audio Recording: Browser MediaRecorder API
+- Development Environment: Cursor + Node.js
+
+---
+
+## ✨ Features
+
+- 🎤 Voice input recording
+- 🧠 AI-generated playful toddler negotiation responses
+- 🔊 Voice responses spoken aloud
+- 🚀 Space mission themed UI
+- ⚡ Real-time interaction flow
+
+---
+
+## 🧩 Architecture
+
+```text
+User Voice Input
+        ↓
+MediaRecorder API
+        ↓
+AssemblyAI Speech-to-Text
+        ↓
+OpenAI GPT Response Generation
+        ↓
+Browser Speech Synthesis
+        ↓
+Voice Response to User
+```
+
+---
+
+## 🚦 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shreya19888/toddler-negotiator.git
+cd toddler-negotiator
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Add environment variables
+
+Create a `.env` file:
+
+```env
+ASSEMBLYAI_API_KEY=your_key_here
+OPENAI_API_KEY=your_key_here
+```
+
+### 4. Run the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 💡 Inspiration
 
-To learn more about Next.js, take a look at the following resources:
+We wanted to explore how voice AI can create emotionally engaging and playful human experiences — not just productivity tools.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project was built in just a few hours during a hackathon using rapid prototyping, AI-assisted development, and a lot of "vibe coding" 😄
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 👩‍💻 Team
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Shreya Chakrabarti
+- Vaishnavi
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 📌 Future Improvements
+
+- Real-time streaming transcription
+- Emotion detection from parent voice
+- Multiple character personalities
+- Personalized toddler profiles
+- Mobile app version
+- Multiplayer sibling negotiation mode 😄
+
+---
+
+## 🙌 Acknowledgements
+
+- AssemblyAI
+- OpenAI
+- Cursor
+- Next.js
+
+---
+
+## ⭐ Repository
+
+If you enjoyed this project, feel free to star the repo!
+
+GitHub Repo: https://github.com/shreya19888/toddler-negotiator
