@@ -125,8 +125,8 @@ This project was built in just a few hours during a hackathon using rapid protot
 
 ## 👩‍💻 Team
 
-- Shreya Chakrabarti
-- Vaishnavi
+- [Shreya Chakrabarti](https://www.linkedin.com/in/shreya-chakrabarti/)
+- [Vaishnavi Jaykumar](https://www.linkedin.com/in/vaishjkumar/)
 
 ---
 
