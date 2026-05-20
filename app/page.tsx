@@ -15,14 +15,20 @@ export default function ToddlerNegotiationPage() {
   const [transcript, setTranscript] = useState("");
   const [response, setResponse] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [missionLine] = useState(
-    () => MISSION_LINES[Math.floor(Math.random() * MISSION_LINES.length)]
-  );
+  const [missionLine, setMissionLine] = useState(MISSION_LINES[0]);
+
+  useEffect(() => {
+    setMissionLine(
+      MISSION_LINES[Math.floor(Math.random() * MISSION_LINES.length)]
+    );
+  }, []);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const mimeTypeRef = useRef("audio/webm");
+  const playbackRef = useRef<HTMLAudioElement | null>(null);
+  const playbackUrlRef = useRef<string | null>(null);
 
   async function readApiError(res: Response): Promise<string> {
     const text = await res.text();
@@ -42,17 +48,49 @@ export default function ToddlerNegotiationPage() {
 
   useEffect(() => () => stopStream(), [stopStream]);
 
-  const speak = useCallback((text: string) => {
-    if (!window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.95;
-    u.pitch = 1.1;
-    u.onend = () => setPhase("idle");
-    u.onerror = () => setPhase("idle");
-    setPhase("speaking");
-    window.speechSynthesis.speak(u);
+  const stopPlayback = useCallback(() => {
+    playbackRef.current?.pause();
+    playbackRef.current = null;
+    if (playbackUrlRef.current) {
+      URL.revokeObjectURL(playbackUrlRef.current);
+      playbackUrlRef.current = null;
+    }
   }, []);
+
+  useEffect(() => () => stopPlayback(), [stopPlayback]);
+
+  const speak = useCallback(
+    async (text: string) => {
+      stopPlayback();
+      setPhase("speaking");
+
+      const res = await fetch("/api/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!res.ok) throw new Error(await readApiError(res));
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      playbackUrlRef.current = url;
+
+      const audio = new Audio(url);
+      playbackRef.current = audio;
+      audio.onended = () => {
+        stopPlayback();
+        setPhase("idle");
+      };
+      audio.onerror = () => {
+        stopPlayback();
+        setPhase("idle");
+      };
+
+      await audio.play();
+    },
+    [stopPlayback]
+  );
 
   const processAudio = useCallback(
     async (blob: Blob) => {
@@ -83,7 +121,7 @@ export default function ToddlerNegotiationPage() {
         const { reply } = (await cr.json()) as { reply: string };
 
         setResponse(reply);
-        speak(reply);
+        await speak(reply);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Mission aborted.");
         setPhase("idle");
@@ -240,7 +278,7 @@ export default function ToddlerNegotiationPage() {
           {response && phase === "idle" && (
             <button
               type="button"
-              onClick={() => speak(response)}
+              onClick={() => void speak(response)}
               className="mt-3 text-xs text-cyan-300 underline hover:text-cyan-200"
             >
               🔊 Replay transmission
