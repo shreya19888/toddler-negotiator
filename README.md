@@ -2,7 +2,7 @@
 
 A playful AI-powered voice agent that helps parents navigate toddler struggles using imagination, storytelling, and humor.
 
-Built during an AI hackathon by Shreya Chakrabarti and Vaishnavi.
+Built during an AI hackathon by [Shreya Chakrabarti](https://www.linkedin.com/in/shreya-chakrabarti/) and [Vaishnavi Jaykumar](https://www.linkedin.com/in/vaishjkumar/).
 
 ---
 
